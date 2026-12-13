@@ -9,6 +9,18 @@
   color: inherit !important;
 }
 
+/* Replace Firefox's 40 px pre-tabs drag spacer with corner-aware edge spacing
+ * aligned with #nav-bar and clear of Meridian's rounded top-left window corner. */
+.titlebar-spacer[type="pre-tabs"] {
+  width: max(4px, calc(6px * var(--mrdn-corner-scale))) !important;
+}
+
+@media (-moz-platform: linux) and (-moz-gtk-csd-reversed-placement: 0) {
+  :root[sizemode="maximized"]:not([inFullscreen]) #TabsToolbar {
+    padding-inline-start: max(4px, calc(6px * var(--mrdn-corner-scale))) !important;
+  }
+}
+
 /* Keep open urlbar popover corners concentric with the input and square at corner scale 0. */
 .urlbar,
 #searchbar {
