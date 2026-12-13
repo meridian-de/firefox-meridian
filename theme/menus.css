@@ -1,0 +1,74 @@
+/* Shared Meridian styling for XUL menupopup context menus and dropdowns
+ * across browser chrome, Library (Ctrl+Shift+Y), and in-content about: pages. */
+
+@-moz-document url-prefix("chrome://"), url-prefix("resource://"), regexp("about:(?!(?:blank|srcdoc)(?:$|[?#])).*") {
+  menupopup {
+    --panel-padding: 5px !important;
+    --panel-padding-block: 5px !important;
+    --menuitem-border-radius: var(--mrdn-radius-menu-item) !important;
+    --menuitem-padding-block: 6px !important;
+    --menuitem-padding-inline: 10px !important;
+    font-family: var(--mrdn-font-ui) !important;
+  }
+
+  @media (-moz-gtk-csd-transparency-available) {
+    /* Override popup.css (6 px) and common-shared.css (2 px) only where composited alpha is available. */
+    menupopup {
+      --panel-border-radius: var(--mrdn-radius-xl) !important;
+    }
+  }
+
+  menupopup :is(menu, menuitem) {
+    min-height: 32px !important;
+    border-radius: var(--mrdn-radius-menu-item) !important;
+  }
+
+  #context-navigation {
+    padding: 0 !important;
+    gap: 3px !important;
+  }
+
+  #context-navigation > .menuitem-iconic {
+    min-height: 32px !important;
+    border-radius: var(--mrdn-radius-menu-item) !important;
+  }
+
+  @media not ((forced-colors) or (prefers-contrast)) {
+    menupopup {
+      --panel-background-color: var(--mrdn-floating) !important;
+      --panel-text-color: var(--mrdn-fg) !important;
+      --panel-border-color: var(--mrdn-rim) !important;
+      --panel-box-shadow: var(--mrdn-shadow-bar) !important;
+      --panel-separator-color: var(--mrdn-rim) !important;
+    }
+
+    menupopup :is(menu, menuitem) {
+      color: var(--mrdn-fg) !important;
+    }
+
+    menupopup :is(menu, menuitem)[disabled] {
+      color: var(--mrdn-fg-disabled) !important;
+      background-color: transparent !important;
+    }
+
+    menupopup :is(menu, menuitem)[_moz-menuactive]:not([disabled]) {
+      background-color: var(--mrdn-row-hover) !important;
+      color: var(--mrdn-fg) !important;
+    }
+
+    menupopup menuseparator {
+      appearance: none !important;
+      border: none !important;
+      border-top: 1px solid var(--mrdn-rim) !important;
+      padding: 0 !important;
+      margin: 4px 0 !important;
+    }
+
+    menupopup::part(content) {
+      background-color: var(--mrdn-floating) !important;
+      color: var(--mrdn-fg) !important;
+      border: 1px solid var(--mrdn-rim) !important;
+      box-shadow: var(--mrdn-shadow-bar) !important;
+    }
+  }
+}

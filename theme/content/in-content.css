@@ -16,19 +16,12 @@
     border-radius: var(--mrdn-radius-md) !important;
   }
 
-  /* Override common-shared.css's fixed 2 px radius and 0 padding on XUL dropdown popups. */
-  menulist > menupopup {
-    --panel-padding: 5px !important;
-  }
-
-  @media (-moz-gtk-csd-transparency-available) {
-    menulist > menupopup {
-      --panel-border-radius: var(--mrdn-radius-xl) !important;
-    }
-  }
-
-  menulist > menupopup :is(menu, menuitem) {
-    border-radius: var(--mrdn-radius-menu-item) !important;
+  /* Remove Linux richlistbox/tree yellow dotted (#f3d982) focus outlines. */
+  richlistbox:focus > richlistitem[current="true"],
+  richlistbox:focus > richlistitem[current="true"][selected],
+  treechildren::-moz-tree-row(current, focus),
+  treechildren::-moz-tree-row(selected, current, focus) {
+    outline: none !important;
   }
 
   @media not ((forced-colors) or (prefers-contrast)) {
@@ -86,17 +79,6 @@
       background-color: var(--mrdn-raised) !important;
       color: var(--mrdn-fg) !important;
       border: 1px solid var(--mrdn-rim-strong) !important;
-    }
-
-    menulist > menupopup {
-      --panel-background-color: var(--mrdn-floating) !important;
-      --panel-border-color: var(--mrdn-rim) !important;
-      --panel-text-color: var(--mrdn-fg) !important;
-    }
-
-    menulist > menupopup > :is(menu, menuitem):not([disabled])[_moz-menuactive="true"] {
-      background-color: var(--mrdn-row-hover) !important;
-      color: var(--mrdn-fg) !important;
     }
 
     :root.nova-tokens {

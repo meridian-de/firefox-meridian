@@ -2,5 +2,8 @@
 @import "theme/meridian-config.css";
 @import "theme/prefs.css";
 @import "theme/nova-tokens.css";
+@import "theme/menus.css";
+@import "theme/downloads.css";
 @import "theme/chrome/window-buttons.css";
 @import "theme/chrome/chrome-polish.css";
+@import "theme/chrome/library.css";

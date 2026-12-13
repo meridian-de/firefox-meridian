@@ -35,36 +35,10 @@
   border-end-end-radius: var(--urlbar-background-border-top-radius-open) !important;
 }
 
-/* Context menu geometry (Meridian HIG: 14.5 px scaled corners, 5 px room, 32 px rows). */
-menupopup {
-  --panel-padding: 5px !important;
-  --panel-padding-block: 5px !important;
-  --menuitem-border-radius: var(--mrdn-radius-menu-item) !important;
-  --menuitem-padding-block: 6px !important;
-  --menuitem-padding-inline: 10px !important;
-}
-
 @media (-moz-gtk-csd-transparency-available) {
-  /* Override popup.css's fixed 6 px menupopup radius only where composited alpha is available. */
-  menupopup,
   #ctrlTab-panel {
     --panel-border-radius: var(--mrdn-radius-xl) !important;
   }
-}
-
-menupopup :is(menu, menuitem) {
-  min-height: 32px !important;
-  border-radius: var(--mrdn-radius-menu-item) !important;
-}
-
-#context-navigation {
-  padding: 0 !important;
-  gap: 3px !important;
-}
-
-#context-navigation > .menuitem-iconic {
-  min-height: 32px !important;
-  border-radius: var(--mrdn-radius-menu-item) !important;
 }
 
 /* Findbar (Ctrl+F), bookmark panel (Ctrl+D), sidebar search, downloads, panels, and Ctrl+Tab radii. */
@@ -93,6 +67,14 @@ menupopup :is(menu, menuitem) {
 
 search-textbox {
   border-radius: var(--mrdn-radius-md) !important;
+}
+
+/* Remove Linux tree/richlistbox yellow dotted (#f3d982) focus outlines. */
+richlistbox:focus > richlistitem[current="true"],
+richlistbox:focus > richlistitem[current="true"][selected],
+treechildren::-moz-tree-row(current, focus),
+treechildren::-moz-tree-row(selected, current, focus) {
+  outline: none !important;
 }
 
 .ctrlTab-preview-inner,
@@ -125,8 +107,7 @@ search-textbox {
     box-shadow: var(--mrdn-shadow-card) !important;
   }
 
-  /* Non-native menus, context menus, arrow panels, and tooltips share Meridian's flat floating surface. */
-  menupopup,
+  /* Arrow panels and tooltips share Meridian's flat floating surface (menupopup lives in theme/menus.css). */
   panel {
     font-family: var(--mrdn-font-ui) !important;
     --panel-background-color: var(--mrdn-floating) !important;
@@ -136,29 +117,6 @@ search-textbox {
     --panel-separator-color: var(--mrdn-rim) !important;
   }
 
-  menupopup :is(menu, menuitem) {
-    color: var(--mrdn-fg) !important;
-  }
-
-  menupopup :is(menu, menuitem)[disabled] {
-    color: var(--mrdn-fg-disabled) !important;
-    background-color: transparent !important;
-  }
-
-  menupopup :is(menu, menuitem)[_moz-menuactive]:not([disabled]) {
-    background-color: var(--mrdn-row-hover) !important;
-    color: var(--mrdn-fg) !important;
-  }
-
-  menupopup menuseparator {
-    appearance: none !important;
-    border: none !important;
-    border-top: 1px solid var(--mrdn-rim) !important;
-    padding: 0 !important;
-    margin: 4px 0 !important;
-  }
-
-  menupopup::part(content),
   panel[type="arrow"]::part(content) {
     background-color: var(--mrdn-floating) !important;
     color: var(--mrdn-fg) !important;

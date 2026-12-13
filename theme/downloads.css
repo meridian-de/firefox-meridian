@@ -1,0 +1,111 @@
+/* Shared Downloads list styling for both about:downloads and Library (Ctrl+Shift+Y). */
+
+@-moz-document url-prefix("about:downloads"), url("chrome://browser/content/places/places.xhtml"), url("chrome://browser/content/downloads/contentAreaDownloadsView.xhtml") {
+  #contentAreaDownloadsView {
+    font-family: var(--mrdn-font-ui) !important;
+  }
+
+  #downloadsListBox.allDownloadsListBox {
+    appearance: none !important;
+    border-radius: var(--mrdn-radius-lg) !important;
+    overflow: hidden !important;
+    background-clip: padding-box !important;
+  }
+
+  #downloadsListBox.allDownloadsListBox > richlistitem {
+    padding-inline: 6px !important;
+    outline: none !important;
+  }
+
+  #downloadsListBox.allDownloadsListBox > richlistitem:first-child {
+    border-start-start-radius: max(0px, calc(var(--mrdn-radius-lg) - 1px)) !important;
+    border-start-end-radius: max(0px, calc(var(--mrdn-radius-lg) - 1px)) !important;
+  }
+
+  #downloadsListBox.allDownloadsListBox > richlistitem:last-child {
+    border-end-start-radius: max(0px, calc(var(--mrdn-radius-lg) - 1px)) !important;
+    border-end-end-radius: max(0px, calc(var(--mrdn-radius-lg) - 1px)) !important;
+  }
+
+  #downloadsListBox.allDownloadsListBox:focus-visible {
+    outline: 2px solid var(--mrdn-accent-fill) !important;
+    outline-offset: -2px !important;
+  }
+
+  .downloadButton > .button-box {
+    border-radius: var(--mrdn-radius-sm) !important;
+  }
+
+  .downloadProgress,
+  .downloadProgress::-moz-progress-bar {
+    border-radius: 999px !important;
+  }
+
+  @media not ((forced-colors) or (prefers-contrast)) {
+    #contentAreaDownloadsView {
+      background-color: var(--mrdn-ground) !important;
+      color: var(--mrdn-fg) !important;
+    }
+
+    #downloadsListBox.allDownloadsListBox {
+      background-color: var(--mrdn-list) !important;
+      color: var(--mrdn-fg) !important;
+      border: 1px solid var(--mrdn-rim) !important;
+      box-shadow: var(--mrdn-shadow-list) !important;
+    }
+
+    #downloadsListBox.allDownloadsListBox:empty {
+      background-color: transparent !important;
+      border-color: transparent !important;
+      box-shadow: none !important;
+    }
+
+    #downloadsListBox.allDownloadsListBox > richlistitem {
+      background-color: transparent !important;
+      color: var(--mrdn-fg) !important;
+      border-bottom: 1px solid var(--mrdn-rim) !important;
+    }
+
+    #downloadsListBox.allDownloadsListBox > richlistitem:last-child {
+      border-bottom: none !important;
+    }
+
+    #downloadsListBox.allDownloadsListBox > richlistitem:hover:not([selected]) {
+      background-color: var(--mrdn-row-hover) !important;
+    }
+
+    #downloadsListBox.allDownloadsListBox > richlistitem[selected] {
+      background-color: var(--mrdn-accent-soft) !important;
+      color: var(--mrdn-fg) !important;
+    }
+
+    #downloadsListBox.allDownloadsListBox .downloadDetails {
+      color: var(--mrdn-fg-dim) !important;
+      opacity: 1 !important;
+    }
+
+    .downloadButton:hover > .button-box {
+      background-color: var(--mrdn-control-hover) !important;
+    }
+
+    .downloadButton:hover:active > .button-box {
+      background-color: var(--mrdn-control-active) !important;
+    }
+
+    .downloadProgress {
+      background-color: var(--mrdn-control-rest) !important;
+    }
+
+    .downloadProgress::-moz-progress-bar {
+      background-color: var(--mrdn-accent-fill) !important;
+    }
+
+    .downloadProgress[paused]::-moz-progress-bar {
+      background-color: var(--mrdn-fg-disabled) !important;
+    }
+
+    #downloadsListEmptyDescription {
+      color: var(--mrdn-fg-dim) !important;
+    }
+  }
+}

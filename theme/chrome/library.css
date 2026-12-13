@@ -1,0 +1,195 @@
+/* Meridian styling for the Firefox Library / Downloads window (Ctrl+Shift+Y / Ctrl+Shift+O). */
+
+@-moz-document url("chrome://browser/content/places/places.xhtml") {
+  :root#places {
+    font-family: var(--mrdn-font-ui) !important;
+  }
+
+  #placesToolbar {
+    padding: 6px 8px !important;
+    gap: 4px !important;
+  }
+
+  #placesMenu {
+    appearance: none !important;
+    background: transparent !important;
+    border: none !important;
+  }
+
+  #placesToolbar > toolbarbutton,
+  #placesMenu > menu {
+    appearance: none !important;
+    border-radius: var(--mrdn-radius-sm) !important;
+    padding: 4px 10px !important;
+    min-height: 30px !important;
+  }
+
+  #placesList {
+    border-radius: var(--mrdn-radius-lg) !important;
+    margin: 6px 0 6px 6px !important;
+    padding: 4px !important;
+  }
+
+  #placesList > treechildren::-moz-tree-row {
+    min-height: 32px !important;
+    border-radius: var(--mrdn-radius-sidebar-row) !important;
+  }
+
+  #placesView > splitter {
+    appearance: none !important;
+    border: none !important;
+    background: transparent !important;
+    width: 6px !important;
+    min-width: 6px !important;
+  }
+
+  #placesViewsBox {
+    margin: 6px 6px 6px 0 !important;
+  }
+
+  #placeContent {
+    border-radius: var(--mrdn-radius-lg) !important;
+    margin: 0 !important;
+    overflow: clip !important;
+  }
+
+  #placeContent treecol,
+  #placeContent .tree-columnpicker-button {
+    appearance: none !important;
+    padding: 6px 8px !important;
+  }
+
+  #detailsPane {
+    padding: 10px 12px !important;
+  }
+
+  #detailsPane .expander-up,
+  #detailsPane .expander-down {
+    appearance: none !important;
+    border-radius: var(--mrdn-radius-sm) !important;
+  }
+
+  @media not ((forced-colors) or (prefers-contrast)) {
+    :root#places,
+    #placesView,
+    #contentView,
+    #placesViewsBox {
+      background-color: var(--mrdn-ground) !important;
+      color: var(--mrdn-fg) !important;
+    }
+
+    #placesToolbox {
+      background-color: var(--mrdn-ground) !important;
+      color: var(--mrdn-fg) !important;
+      border-bottom: 1px solid var(--mrdn-rim) !important;
+    }
+
+    #placesToolbar {
+      background-color: transparent !important;
+      color: var(--mrdn-fg) !important;
+      border-bottom: none !important;
+    }
+
+    #placesToolbar > toolbarbutton,
+    #placesMenu > menu {
+      background-color: transparent !important;
+      color: var(--mrdn-fg) !important;
+      border: none !important;
+    }
+
+    #placesToolbar > toolbarbutton:not([disabled]):hover,
+    #placesMenu > menu:not([disabled]):hover {
+      background-color: var(--mrdn-control-hover) !important;
+      color: var(--mrdn-fg) !important;
+    }
+
+    #placesToolbar > toolbarbutton:not([disabled]):is(:active, [open="true"]),
+    #placesMenu > menu:not([disabled]):is(:active, [open="true"]) {
+      background-color: var(--mrdn-control-active) !important;
+      color: var(--mrdn-fg) !important;
+    }
+
+    #placesToolbar > toolbarbutton[disabled],
+    #placesMenu > menu[disabled] {
+      opacity: 0.5 !important;
+    }
+
+    #placesList {
+      background-color: var(--mrdn-sidebar) !important;
+      color: var(--mrdn-fg) !important;
+      border: 1px solid var(--mrdn-rim) !important;
+      box-shadow: var(--mrdn-shadow-bar) !important;
+    }
+
+    #placesList > treechildren::-moz-tree-row(hover) {
+      background-color: var(--mrdn-row-hover) !important;
+    }
+
+    #placesList > treechildren::-moz-tree-row(selected),
+    #placesList > treechildren::-moz-tree-row(selected, focus) {
+      background-color: var(--mrdn-row-selected) !important;
+      border-color: transparent !important;
+    }
+
+    #placesList > treechildren::-moz-tree-cell-text(selected),
+    #placesList > treechildren::-moz-tree-cell-text(selected, focus),
+    #placesList > treechildren::-moz-tree-image(selected),
+    #placesList > treechildren::-moz-tree-image(selected, focus),
+    #placesList > treechildren::-moz-tree-twisty(selected),
+    #placesList > treechildren::-moz-tree-twisty(selected, focus) {
+      color: var(--mrdn-accent-ink) !important;
+    }
+
+    #placeContent {
+      background-color: var(--mrdn-list) !important;
+      color: var(--mrdn-fg) !important;
+      border: 1px solid var(--mrdn-rim) !important;
+    }
+
+    #placeContent treecol,
+    #placeContent .tree-columnpicker-button {
+      background-color: var(--mrdn-sidebar) !important;
+      color: var(--mrdn-fg-dim) !important;
+      border: none !important;
+      border-bottom: 1px solid var(--mrdn-rim) !important;
+      border-inline-end: 1px solid var(--mrdn-rim) !important;
+    }
+
+    #placeContent treecol:hover,
+    #placeContent .tree-columnpicker-button:hover {
+      background-color: var(--mrdn-row-hover) !important;
+      color: var(--mrdn-fg) !important;
+    }
+
+    #placeContent > treechildren::-moz-tree-row(multicol, odd) {
+      background-color: color-mix(in srgb, var(--mrdn-fg) 3%, transparent) !important;
+    }
+
+    #placeContent > treechildren::-moz-tree-row(hover) {
+      background-color: var(--mrdn-row-hover) !important;
+    }
+
+    #placeContent > treechildren::-moz-tree-row(selected),
+    #placeContent > treechildren::-moz-tree-row(selected, focus) {
+      background-color: var(--mrdn-accent-soft) !important;
+      border-color: transparent !important;
+    }
+
+    #placeContent > treechildren::-moz-tree-cell-text(selected),
+    #placeContent > treechildren::-moz-tree-cell-text(selected, focus),
+    #placeContent > treechildren::-moz-tree-image(selected),
+    #placeContent > treechildren::-moz-tree-image(selected, focus) {
+      color: var(--mrdn-fg) !important;
+    }
+
+    #detailsPane {
+      background-color: var(--mrdn-sidebar) !important;
+      color: var(--mrdn-fg) !important;
+      border-top: 1px solid var(--mrdn-rim) !important;
+    }
+
+    #detailsPane #itemsCountText {
+      color: var(--mrdn-fg-dim) !important;
+    }
+  }
+}

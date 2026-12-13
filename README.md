@@ -54,8 +54,11 @@ Boolean preferences created in `about:config` override synced values from `merid
 - `theme/meridian-config.css`: generated overrides written by `scripts/sync-meridian.py`.
 - `theme/prefs.css`: `@media -moz-pref(...)` overrides.
 - `theme/nova-tokens.css`: Firefox 162 Nova design-token remapping.
+- `theme/menus.css`: shared XUL context menu and dropdown (`menupopup`) styling for chrome, Library, and `about:` pages.
+- `theme/downloads.css`: shared Downloads list styling for `about:downloads` and the Library Downloads view.
 - `theme/chrome/window-buttons.css`, `icons/window-*.svg`: Meridian 14 px circular window buttons and symbolic glyphs.
-- `theme/chrome/chrome-polish.css`: address bar and results popover rounding, context menu geometry/colors/separators, vertical tab selection, Private Browsing accent, panels, and tooltips.
+- `theme/chrome/chrome-polish.css`: address bar and results popover rounding, findbar, bookmark panel, Ctrl+Tab, vertical tab selection, Private Browsing accent, panels, and tooltips.
+- `theme/chrome/library.css`: Library and Downloads window (`Ctrl+Shift+Y` / `Ctrl+Shift+O`) toolbar, inset sidebar tree, content table, and details pane.
 - `theme/content/in-content.css`: internal `about:` pages, `moz-page-nav`, `moz-toggle`, `about:newtab`, and `about:privatebrowsing`.
 - `configuration/user.js`: required Firefox preferences.
 - `scripts/sync-meridian.py`, `scripts/install.sh`, `systemd/`: config sync, installer, and optional user path unit.
