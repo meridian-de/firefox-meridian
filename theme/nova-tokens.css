@@ -1,0 +1,244 @@
+/* Remaps Firefox 162 Nova design tokens to Meridian while preserving
+ * third-party add-on themes, forced-colors, and high-contrast modes. */
+
+@-moz-document url-prefix("chrome://"), url-prefix("resource://"), regexp("about:(?!(?:blank|srcdoc)(?:$|[?#])).*") {
+  @media not ((forced-colors) or (prefers-contrast)) {
+    :root:is([theme-in-app], :not([lwtheme])),
+    :root.nova-tokens,
+    :host(.anonymous-content-host) {
+      /* Replace Nova's violet ramp with the active Meridian accent hue.
+       * --color-purple-* stays untouched for container tabs and tab groups. */
+      --color-violet-0: oklch(from var(--mrdn-accent) 0.96 min(c, 0.03) h) !important;
+      --color-violet-10: oklch(from var(--mrdn-accent) 0.91 min(c, 0.06) h) !important;
+      --color-violet-20: oklch(from var(--mrdn-accent) 0.85 min(c, 0.095) h) !important;
+      --color-violet-30: var(--mrdn-accent-ink) !important;
+      --color-violet-40: oklch(from var(--mrdn-accent) 0.68 min(c, 0.14) h) !important;
+      --color-violet-50: var(--mrdn-accent-button) !important;
+      --color-violet-60: var(--mrdn-accent-button-hover) !important;
+      --color-violet-70: var(--mrdn-accent-button-active) !important;
+      --color-violet-80: oklch(from var(--mrdn-accent) 0.32 min(c, 0.1) h) !important;
+      --color-violet-90: oklch(from var(--mrdn-accent) 0.22 min(c, 0.05) h) !important;
+      --color-violet-100: oklch(from var(--mrdn-accent) 0.18 min(c, 0.04) h) !important;
+      --color-violet-110: oklch(from var(--mrdn-accent) 0.15 min(c, 0.03) h) !important;
+
+      /* Replace Nova's lavender-tinted grays with Meridian's Oklab accent-hue neutrals. */
+      --color-violet-desaturated-0: oklch(from var(--mrdn-accent) 0.966 0.0064 h) !important;
+      --color-violet-desaturated-10: oklch(from var(--mrdn-accent) 0.91 0.0075 h) !important;
+      --color-violet-desaturated-20: oklch(from var(--mrdn-accent) 0.83 0.0085 h) !important;
+      --color-violet-desaturated-30: oklch(from var(--mrdn-accent) 0.72 0.0095 h) !important;
+      --color-violet-desaturated-40: oklch(from var(--mrdn-accent) 0.60 0.010 h) !important;
+      --color-violet-desaturated-50: oklch(from var(--mrdn-accent) 0.48 0.011 h) !important;
+      --color-violet-desaturated-60: oklch(from var(--mrdn-accent) 0.37 0.011 h) !important;
+      --color-violet-desaturated-70: oklch(from var(--mrdn-accent) 0.28 0.010 h) !important;
+      --color-violet-desaturated-80: oklch(from var(--mrdn-accent) 0.233 0.0088 h) !important;
+      --color-violet-desaturated-90: oklch(from var(--mrdn-accent) 0.199 0.0146 h) !important;
+
+      /* Semantic accent and signal tokens. */
+      --color-accent-primary: light-dark(var(--mrdn-accent-button), var(--mrdn-accent-ink)) !important;
+      --color-accent-primary-hover: light-dark(var(--mrdn-accent-button-hover), var(--mrdn-accent-ink-hover)) !important;
+      --color-accent-primary-active: light-dark(var(--mrdn-accent-button-active), var(--mrdn-accent-ink-active)) !important;
+      --color-accent-primary-selected: var(--mrdn-accent-button) !important;
+      --color-accent-attention: var(--mrdn-accent-ink) !important;
+      --text-color-accent-primary-selected: var(--mrdn-accent-on) !important;
+
+      --focus-outline-color: var(--mrdn-accent-fill) !important;
+      --focus-outline-width: 2px !important;
+      --link-color: var(--mrdn-accent-ink) !important;
+      --link-color-hover: var(--mrdn-accent-ink-hover) !important;
+      --link-color-active: var(--mrdn-accent-ink-active) !important;
+      --link-color-visited: var(--mrdn-accent-ink) !important;
+
+      --icon-color: var(--mrdn-fg) !important;
+      --icon-color-accent-primary-desaturated: var(--mrdn-fg-dim) !important;
+      --icon-color-information: var(--mrdn-accent-ink) !important;
+      --icon-color-critical: var(--mrdn-destructive-ink) !important;
+      --icon-color-success: var(--mrdn-success-ink) !important;
+      --icon-color-warning: var(--mrdn-warning-ink) !important;
+      --text-color-error: var(--mrdn-destructive-ink) !important;
+      --border-color-error: var(--mrdn-destructive-ink) !important;
+
+      /* Surfaces and borders. */
+      --background-color-canvas: var(--mrdn-ground) !important;
+      --background-color-box: var(--mrdn-raised) !important;
+      --background-color-box-info: var(--mrdn-list) !important;
+      --background-color-overlay: var(--mrdn-scrim) !important;
+      --background-color-list-item-hover: var(--mrdn-row-hover) !important;
+      --background-color-information: var(--mrdn-accent-soft) !important;
+
+      --card-background-color: var(--mrdn-list) !important;
+      --card-border-color: var(--mrdn-rim) !important;
+      --card-box-shadow: var(--mrdn-shadow-list) !important;
+      --card-box-shadow-hover: var(--mrdn-shadow-card) !important;
+
+      --text-color: var(--mrdn-fg) !important;
+      --text-color-deemphasized: var(--mrdn-fg-dim) !important;
+      --text-color-disabled: var(--mrdn-fg-disabled) !important;
+
+      --border-color: var(--mrdn-rim-strong) !important;
+      --border-color-deemphasized: var(--mrdn-rim) !important;
+      --border-color-interactive: var(--mrdn-rim-strong) !important;
+      --border-color-interactive-hover: color-mix(in srgb, var(--mrdn-fg) 28%, transparent) !important;
+      --border-color-interactive-active: color-mix(in srgb, var(--mrdn-fg) 36%, transparent) !important;
+      --border-color-interactive-disabled: var(--mrdn-rim) !important;
+      --border-color-selected: var(--mrdn-accent-fill) !important;
+      --chrome-content-separator-color: var(--mrdn-rim) !important;
+      --info-bar-border-color: var(--mrdn-rim) !important;
+
+      /* Toolbox and toolbars: flat Meridian ground, removing Nova's violet-to-orange gradient. */
+      --toolbox-background-color: var(--mrdn-ground) !important;
+      --toolbox-background-color-inactive: var(--mrdn-ground) !important;
+      --toolbox-background-gradient: none !important;
+      --toolbox-background-image: none !important;
+      --toolbox-background-gradient-leading: transparent !important;
+      --toolbox-background-gradient-trailing: transparent !important;
+      --toolbox-text-color: var(--mrdn-fg) !important;
+      --toolbox-text-color-inactive: var(--mrdn-fg-dim) !important;
+      --toolbox-text-color-current: currentColor !important;
+
+      --toolbar-background-color: var(--mrdn-ground) !important;
+      --toolbar-text-color: var(--mrdn-fg) !important;
+      --toolbar-field-background-color: var(--mrdn-sidebar) !important;
+      --toolbar-field-background-color-focus: var(--mrdn-raised) !important;
+      --toolbar-field-border-color: var(--mrdn-rim) !important;
+      --toolbar-field-border-color-focus: var(--mrdn-accent-fill) !important;
+      --toolbar-field-text-color: var(--mrdn-fg) !important;
+      --toolbar-field-text-color-focus: var(--mrdn-fg) !important;
+
+      --urlbar-box-background-color: var(--mrdn-control-rest) !important;
+      --urlbar-box-background-color-hover: var(--mrdn-control-hover) !important;
+      --urlbar-box-background-color-active: var(--mrdn-control-active) !important;
+      --urlbar-box-background-color-focus: var(--mrdn-control-rest) !important;
+      --urlbarview-background-color-hover: var(--mrdn-row-hover) !important;
+      --urlbarview-background-color-selected: var(--mrdn-accent-soft) !important;
+      --urlbarview-text-color-selected: var(--mrdn-fg) !important;
+      --urlbarview-text-color-secondary: var(--mrdn-fg-dim) !important;
+      --urlbarview-text-color-action: var(--mrdn-accent-ink) !important;
+      --urlbarview-separator-color: var(--mrdn-rim) !important;
+      --urlbarview-action-button-background-color: var(--mrdn-control-rest) !important;
+      --urlbarview-action-button-background-color-hover: var(--mrdn-control-hover) !important;
+
+      --toolbarbutton-background-color: transparent !important;
+      --toolbarbutton-background-color-hover: var(--mrdn-control-hover) !important;
+      --toolbarbutton-background-color-active: var(--mrdn-control-active) !important;
+      --toolbarbutton-icon-fill: var(--mrdn-fg) !important;
+      --toolbarbutton-icon-fill-attention: var(--mrdn-accent-ink) !important;
+      --toolbarbutton-opacity-disabled: 0.5 !important;
+      --toolbarseparator-color: var(--mrdn-rim) !important;
+
+      /* Tabs: replace Nova's violet-to-orange selected border gradient with a hairline rim. */
+      --tab-background-color: transparent !important;
+      --tab-background-color-hover: var(--mrdn-row-hover) !important;
+      --tab-background-color-selected: var(--mrdn-raised) !important;
+      --tab-border-color: transparent !important;
+      --tab-border-color-hover: transparent !important;
+      --tab-border-color-selected: var(--mrdn-rim) !important;
+      --tab-border-color-selected-leading: transparent !important;
+      --tab-border-color-selected-trailing: transparent !important;
+      --tab-border-color-accent: linear-gradient(
+        96deg,
+        var(--tab-border-color-selected-leading) 20.68%,
+        var(--tab-border-color-selected-trailing) 79.34%
+      ) !important;
+      --tab-box-shadow-selected: var(--mrdn-shadow-bar) !important;
+      --tab-text-color: var(--mrdn-fg-dim) !important;
+      --tab-text-color-hover: var(--mrdn-fg) !important;
+      --tab-text-color-selected: var(--mrdn-fg) !important;
+      --tab-icon-fill-loading: var(--mrdn-accent-fill) !important;
+
+      /* Sidebar, popups, panels, dialogs. */
+      --sidebar-background-color: var(--mrdn-sidebar) !important;
+      --sidebar-text-color: var(--mrdn-fg) !important;
+      --sidebar-border-color: var(--mrdn-rim) !important;
+
+      --popup-background-color: var(--mrdn-floating) !important;
+      --popup-border-color: var(--mrdn-rim) !important;
+      --popup-box-shadow: var(--mrdn-shadow-card) !important;
+      --panel-background-color: var(--mrdn-floating) !important;
+      --panel-text-color: var(--mrdn-fg) !important;
+      --panel-border-color: var(--mrdn-rim) !important;
+      --panel-box-shadow: var(--mrdn-shadow-bar) !important;
+      --panel-separator-color: var(--mrdn-rim) !important;
+      --panel-footer-background-color: var(--mrdn-control-rest) !important;
+      --arrowpanel-background: var(--mrdn-floating) !important;
+      --arrowpanel-color: var(--mrdn-fg) !important;
+      --arrowpanel-border-color: var(--mrdn-rim) !important;
+
+      --dialog-background-color: var(--mrdn-ground) !important;
+      --dialog-border-color: var(--mrdn-rim) !important;
+      --dialog-box-shadow: var(--mrdn-shadow-dialog) !important;
+
+      /* Buttons and inputs: remove Nova's violet borders and purple hover washes. */
+      --button-background-color: var(--mrdn-control-rest) !important;
+      --button-background-color-hover: var(--mrdn-control-hover) !important;
+      --button-background-color-active: var(--mrdn-control-active) !important;
+      --button-background-color-ghost: transparent !important;
+      --button-background-color-ghost-hover: var(--mrdn-control-hover) !important;
+      --button-background-color-ghost-active: var(--mrdn-control-active) !important;
+      --button-background-color-muted: var(--mrdn-control-rest) !important;
+      --button-background-color-muted-hover: var(--mrdn-control-hover) !important;
+      --button-background-color-muted-active: var(--mrdn-control-active) !important;
+      --button-border-color: transparent !important;
+      --button-text-color: var(--mrdn-fg) !important;
+
+      --button-background-color-primary: var(--mrdn-accent-button) !important;
+      --button-background-color-primary-hover: var(--mrdn-accent-button-hover) !important;
+      --button-background-color-primary-active: var(--mrdn-accent-button-active) !important;
+      --button-background-color-primary-disabled: color-mix(in srgb, var(--mrdn-accent-button) 50%, transparent) !important;
+      --button-text-color-primary: var(--mrdn-accent-on) !important;
+
+      --button-background-color-destructive: var(--mrdn-destructive) !important;
+      --button-background-color-destructive-hover: var(--mrdn-destructive-hover) !important;
+      --button-background-color-destructive-active: var(--mrdn-destructive-active) !important;
+      --button-text-color-destructive: var(--mrdn-destructive-on) !important;
+
+      --input-background-color: var(--mrdn-raised) !important;
+      --input-text-color: var(--mrdn-fg) !important;
+      --input-border-color: var(--mrdn-rim-strong) !important;
+
+      /* Shadows and urlbar elevation. */
+      --box-shadow-level-1: var(--mrdn-shadow-bar) !important;
+      --box-shadow-level-2: var(--mrdn-shadow-list) !important;
+      --box-shadow-level-3: var(--mrdn-shadow-card) !important;
+      --box-shadow-level-4: var(--mrdn-shadow-dialog) !important;
+      --content-area-shadow: var(--mrdn-shadow-bar) !important;
+      --chrome-box-shadow: rgb(0 0 0 / 0.11) !important;
+
+      /* Tables. */
+      --table-background-color: var(--mrdn-list) !important;
+      --table-border-color: var(--mrdn-rim) !important;
+      --table-row-background-color: var(--mrdn-ground) !important;
+      --table-row-background-color-alternate: var(--mrdn-list) !important;
+    }
+  }
+
+  /* Geometry and motion tokens apply regardless of high-contrast or add-on color themes. */
+  :root,
+  :root.nova-tokens,
+  :host(.anonymous-content-host) {
+    --border-radius-xsmall: var(--mrdn-radius-xs) !important;
+    --border-radius-small: var(--mrdn-radius-sm) !important;
+    --border-radius-medium: var(--mrdn-radius-md) !important;
+    --border-radius-large: var(--mrdn-radius-lg) !important;
+    --border-radius-xlarge: var(--mrdn-radius-xl) !important;
+
+    --button-border-radius: var(--mrdn-radius-md) !important;
+    --tab-border-radius: var(--mrdn-radius-sm) !important;
+    --toolbarbutton-border-radius: var(--mrdn-radius-sm) !important;
+    --panel-border-radius: var(--mrdn-radius-xl) !important;
+    --popup-border-radius: var(--mrdn-radius-xl) !important;
+    --arrowpanel-border-radius: var(--mrdn-radius-xl) !important;
+    --panel-menuitem-border-radius: var(--mrdn-radius-menu-item) !important;
+    --card-border-radius: var(--mrdn-radius-lg) !important;
+    --input-border-radius: var(--mrdn-radius-md) !important;
+    --input-search-border-radius: var(--mrdn-radius-md) !important;
+
+    /* Address bar and open results popover follow Meridian's corner scale concentrically. */
+    --urlbar-border-radius: var(--mrdn-radius-md) !important;
+    --urlbarview-border-radius: var(--mrdn-radius-md) !important;
+    --urlbar-inner-border-radius: max(0px, calc(var(--mrdn-radius-md) - 3px / 1.4)) !important;
+    --urlbarview-row-border-radius: var(--mrdn-radius-menu-item) !important;
+
+    --motion-easing-emphasized: var(--mrdn-ease-spring) !important;
+    --motion-easing-standard: var(--mrdn-ease-spring) !important;
+  }
+}

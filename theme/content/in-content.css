@@ -1,0 +1,92 @@
+/* In-content token polish scoped strictly to Firefox's own pages. */
+
+@-moz-document url-prefix("chrome://"), url-prefix("resource://"), regexp("about:(?!(?:blank|srcdoc)(?:$|[?#])).*") {
+  :root,
+  :root.nova-tokens,
+  body {
+    font-family: var(--mrdn-font-ui) !important;
+  }
+
+  ::selection {
+    background-color: var(--mrdn-selection) !important;
+    color: inherit !important;
+  }
+
+  @media not ((forced-colors) or (prefers-contrast)) {
+    /* Sidebar navigation in about:preferences / about:settings / about:addons:
+     * neutral fill with accent icon and label, matching Meridian's sidebar HIG. */
+    :root,
+    moz-page-nav {
+      --page-nav-button-background-color-hover: var(--mrdn-row-hover) !important;
+      --page-nav-button-background-color-active: var(--mrdn-control-active) !important;
+      --page-nav-button-background-color-selected: var(--mrdn-row-selected) !important;
+      --page-nav-button-text-color: var(--mrdn-fg) !important;
+      --page-nav-button-text-color-hover: var(--mrdn-fg) !important;
+      --page-nav-button-text-color-selected: var(--mrdn-accent-ink) !important;
+      --page-nav-button-border-radius: var(--mrdn-radius-sidebar-row) !important;
+      --page-nav-button-border-radius-focused: var(--mrdn-radius-sidebar-row) !important;
+      --page-nav-hr-background-color: var(--mrdn-rim) !important;
+    }
+
+    /* Toggle switches (moz-toggle): outlined off track, accent on track, Meridian knob. */
+    :root,
+    moz-toggle {
+      --toggle-background-color: transparent !important;
+      --toggle-background-color-hover: var(--mrdn-control-hover) !important;
+      --toggle-background-color-active: var(--mrdn-control-active) !important;
+      --toggle-background-color-pressed: var(--mrdn-accent-fill) !important;
+      --toggle-background-color-pressed-hover: var(--mrdn-accent-button-hover) !important;
+      --toggle-background-color-pressed-active: var(--mrdn-accent-button-active) !important;
+      --toggle-border-color: var(--mrdn-rim-strong) !important;
+      --toggle-border-color-hover: color-mix(in srgb, var(--mrdn-fg) 32%, transparent) !important;
+      --toggle-border-color-active: color-mix(in srgb, var(--mrdn-fg) 42%, transparent) !important;
+      --toggle-border-radius: var(--mrdn-radius-switch) !important;
+      --toggle-dot-background-color: var(--mrdn-fg-dim) !important;
+      --toggle-dot-background-color-on-pressed: var(--mrdn-knob) !important;
+    }
+
+    /* Legacy category sidebar (about:addons, older dialogs). */
+    #categories > .category[selected],
+    #categories > .category.selected {
+      background-color: var(--mrdn-row-selected) !important;
+      color: var(--mrdn-accent-ink) !important;
+      border-radius: var(--mrdn-radius-sidebar-row) !important;
+    }
+
+    #categories > .category:hover:not([selected], .selected) {
+      background-color: var(--mrdn-row-hover) !important;
+      border-radius: var(--mrdn-radius-sidebar-row) !important;
+    }
+
+    /* Replace hardcoded violet callouts inside about:preferences / about:newtab. */
+    .ai-controls-description {
+      --ai-controls-description-background-color: var(--mrdn-accent-soft) !important;
+    }
+
+    :root.nova-tokens {
+      --newtab-background-color: var(--mrdn-ground) !important;
+      --newtab-background-color-secondary: var(--mrdn-list) !important;
+      --newtab-background-card: var(--mrdn-list) !important;
+      --newtab-text-primary-color: var(--mrdn-fg) !important;
+      --newtab-text-secondary-text: var(--mrdn-fg-dim) !important;
+      --newtab-text-topic-label-color: var(--mrdn-accent-ink) !important;
+      --newtab-primary-action-background: var(--mrdn-accent-button) !important;
+      --newtab-button-static-background: var(--mrdn-list) !important;
+      --newtab-button-static-hover-background: var(--mrdn-control-hover) !important;
+    }
+  }
+}
+
+@-moz-document url-prefix("about:privatebrowsing") {
+  @media not ((forced-colors) or (prefers-contrast)) {
+    :root {
+      --mrdn-accent: #7856d8;
+      --background-color-canvas: var(--mrdn-ground) !important;
+      --content-search-handoff-ui-background-color: var(--mrdn-sidebar) !important;
+      --content-search-handoff-ui-color: var(--mrdn-fg) !important;
+      --content-search-handoff-ui-caret-color: var(--mrdn-fg) !important;
+      --content-search-handoff-ui-unfocused-border-color: var(--mrdn-rim-strong) !important;
+      --content-search-handoff-ui-fakefocus-border-color: var(--mrdn-accent-fill) !important;
+    }
+  }
+}

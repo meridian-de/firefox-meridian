@@ -1,0 +1,177 @@
+/* Optional about:config boolean overrides (take precedence over meridian-config.css). */
+
+@-moz-document url-prefix("chrome://"), url-prefix("resource://"), regexp("about:(?!(?:blank|srcdoc)(?:$|[?#])).*") {
+  @media -moz-pref("meridian.accent.teal") {
+    :root,
+    :root.nova-tokens,
+    :host(.anonymous-content-host) {
+      --mrdn-accent: #0f8b8d;
+    }
+  }
+
+  @media -moz-pref("meridian.accent.blue") {
+    :root,
+    :root.nova-tokens,
+    :host(.anonymous-content-host) {
+      --mrdn-accent: #2f6fed;
+    }
+  }
+
+  @media -moz-pref("meridian.accent.violet") {
+    :root,
+    :root.nova-tokens,
+    :host(.anonymous-content-host) {
+      --mrdn-accent: #7856d8;
+    }
+  }
+
+  @media -moz-pref("meridian.accent.pink") {
+    :root,
+    :root.nova-tokens,
+    :host(.anonymous-content-host) {
+      --mrdn-accent: #d6406b;
+    }
+  }
+
+  @media -moz-pref("meridian.accent.orange") {
+    :root,
+    :root.nova-tokens,
+    :host(.anonymous-content-host) {
+      --mrdn-accent: #e0552b;
+    }
+  }
+
+  @media -moz-pref("meridian.accent.amber") {
+    :root,
+    :root.nova-tokens,
+    :host(.anonymous-content-host) {
+      --mrdn-accent: #c27c0e;
+    }
+  }
+
+  @media -moz-pref("meridian.accent.green") {
+    :root,
+    :root.nova-tokens,
+    :host(.anonymous-content-host) {
+      --mrdn-accent: #4a8f3c;
+    }
+  }
+
+  @media -moz-pref("meridian.accent.slate") {
+    :root,
+    :root.nova-tokens,
+    :host(.anonymous-content-host) {
+      --mrdn-accent: #5f6b7a;
+    }
+  }
+
+  @media -moz-pref("meridian.corners.none") {
+    :root,
+    :root.nova-tokens,
+    :host(.anonymous-content-host) {
+      --mrdn-corner-scale: 0;
+    }
+  }
+
+  @media -moz-pref("meridian.corners.small") {
+    :root,
+    :root.nova-tokens,
+    :host(.anonymous-content-host) {
+      --mrdn-corner-scale: 0.5;
+    }
+  }
+
+  @media -moz-pref("meridian.corners.default") {
+    :root,
+    :root.nova-tokens,
+    :host(.anonymous-content-host) {
+      --mrdn-corner-scale: 1;
+    }
+  }
+
+  @media -moz-pref("meridian.corners.large") {
+    :root,
+    :root.nova-tokens,
+    :host(.anonymous-content-host) {
+      --mrdn-corner-scale: 1.5;
+    }
+  }
+
+  @media -moz-pref("meridian.corners.largest") {
+    :root,
+    :root.nova-tokens,
+    :host(.anonymous-content-host) {
+      --mrdn-corner-scale: 2;
+    }
+  }
+
+  @media -moz-pref("meridian.corners.simple") {
+    :root,
+    :root.nova-tokens,
+    :host(.anonymous-content-host) {
+      --mrdn-radius-control-cap: 9999px;
+    }
+  }
+
+  @media -moz-pref("meridian.surfaces.tint.off") {
+    :root,
+    :root.nova-tokens,
+    :host(.anonymous-content-host) {
+      --mrdn-surface-tint: 0%;
+    }
+  }
+
+  @media -moz-pref("meridian.surfaces.tint.subtle") {
+    :root,
+    :root.nova-tokens,
+    :host(.anonymous-content-host) {
+      --mrdn-surface-tint: 3%;
+    }
+  }
+
+  @media -moz-pref("meridian.surfaces.tint.default") {
+    :root,
+    :root.nova-tokens,
+    :host(.anonymous-content-host) {
+      --mrdn-surface-tint: 5%;
+    }
+  }
+
+  @media -moz-pref("meridian.surfaces.tint.strong") {
+    :root,
+    :root.nova-tokens,
+    :host(.anonymous-content-host) {
+      --mrdn-surface-tint: 8%;
+    }
+  }
+
+  @media -moz-pref("meridian.shadows.enabled") {
+    :root,
+    :root.nova-tokens,
+    :host(.anonymous-content-host) {
+      --mrdn-shadow-bar: 0 2px 8px rgb(0 0 0 / 0.11);
+      --mrdn-shadow-card: 0 4px 16px rgb(0 0 0 / 0.2);
+      --mrdn-shadow-dialog: 0 16px 48px rgb(0 0 0 / 0.3);
+      --mrdn-shadow-list: light-dark(0 2px 8px rgb(0 0 0 / 0.12), 0 2px 8px rgb(0 0 0 / 0.2));
+    }
+  }
+
+  @media -moz-pref("meridian.shadows.disabled") {
+    :root,
+    :root.nova-tokens,
+    :host(.anonymous-content-host) {
+      --mrdn-shadow-bar: none;
+      --mrdn-shadow-card: none;
+      --mrdn-shadow-dialog: none;
+      --mrdn-shadow-list: none;
+    }
+  }
+
+  @media -moz-pref("meridian.font.system") {
+    :root,
+    :root.nova-tokens,
+    :host(.anonymous-content-host) {
+      --mrdn-font-ui: system-ui, sans-serif;
+    }
+  }
+}

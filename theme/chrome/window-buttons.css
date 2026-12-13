@@ -1,0 +1,94 @@
+/* Meridian window control buttons: 14 px circles, 8 px glyphs, 9 px gap,
+ * preserving Firefox's native Linux button-layout order, visibility, and side. */
+
+.titlebar-buttonbox-container {
+  align-items: center !important;
+  margin-inline: 6px !important;
+}
+
+.titlebar-buttonbox {
+  --titlebar-button-size: 14px !important;
+  --titlebar-button-spacing: 4.5px !important;
+  --titlebar-button-end-spacing: 8px !important;
+  align-items: stretch !important;
+}
+
+.titlebar-button {
+  appearance: none !important;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  min-height: 28px !important;
+  color: var(--mrdn-winbtn-fg) !important;
+  transition: color var(--mrdn-spring-quick) !important;
+}
+
+.titlebar-button > .toolbarbutton-icon {
+  box-sizing: border-box !important;
+  width: var(--titlebar-button-size) !important;
+  height: var(--titlebar-button-size) !important;
+  min-width: var(--titlebar-button-size) !important;
+  min-height: var(--titlebar-button-size) !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  border-radius: 50% !important;
+  background-color: var(--mrdn-winbtn-fill) !important;
+  border: 1px solid var(--mrdn-winbtn-rim) !important;
+  background-position: center center !important;
+  background-repeat: no-repeat !important;
+  background-size: 8px 8px !important;
+  list-style-image: none !important;
+  -moz-context-properties: fill, stroke !important;
+  fill: currentColor !important;
+  stroke: currentColor !important;
+  transition:
+    background-color var(--mrdn-spring-quick),
+    border-color var(--mrdn-spring-quick),
+    color var(--mrdn-spring-quick),
+    transform var(--mrdn-spring-quick) !important;
+}
+
+.titlebar-min > .toolbarbutton-icon {
+  background-image: url("../../icons/window-minimize.svg") !important;
+}
+
+.titlebar-max > .toolbarbutton-icon {
+  background-image: url("../../icons/window-maximize.svg") !important;
+}
+
+.titlebar-restore > .toolbarbutton-icon {
+  background-image: url("../../icons/window-restore.svg") !important;
+}
+
+.titlebar-close > .toolbarbutton-icon {
+  background-image: url("../../icons/window-close.svg") !important;
+}
+
+.titlebar-button:hover {
+  color: var(--mrdn-fg) !important;
+}
+
+.titlebar-button:hover > .toolbarbutton-icon {
+  background-color: var(--mrdn-winbtn-fill) !important;
+}
+
+.titlebar-button:hover:active > .toolbarbutton-icon {
+  background-color: var(--mrdn-winbtn-fill) !important;
+  transform: scale(0.92) !important;
+}
+
+.titlebar-close:hover,
+.titlebar-close:hover:active {
+  color: var(--mrdn-destructive-on) !important;
+}
+
+.titlebar-close:hover > .toolbarbutton-icon,
+.titlebar-close:hover:active > .toolbarbutton-icon {
+  background-color: var(--mrdn-destructive) !important;
+  border-color: var(--mrdn-destructive) !important;
+}
+
+.titlebar-button:focus-visible > .toolbarbutton-icon {
+  outline: 2px solid var(--mrdn-accent-fill) !important;
+  outline-offset: 2px !important;
+}

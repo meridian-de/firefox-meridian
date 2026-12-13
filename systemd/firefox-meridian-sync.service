@@ -1,0 +1,6 @@
+[Unit]
+Description=Sync Meridian settings into installed Firefox profiles
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/python3 @SYNC_SCRIPT@ --all-profiles

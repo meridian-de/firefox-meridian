@@ -1,0 +1,139 @@
+@-moz-document url-prefix("chrome://"), url-prefix("resource://"), regexp("about:(?!(?:blank|srcdoc)(?:$|[?#])).*") {
+  :root,
+  :root.nova-tokens,
+  :host(.anonymous-content-host) {
+    --mrdn-accent: AccentColor;
+    --mrdn-surface-tint: 5%;
+    --mrdn-corner-scale: 1.5;
+    --mrdn-radius-control-cap: 12px;
+
+    --mrdn-font-ui: "Manrope", "Roboto", system-ui, sans-serif;
+    --mrdn-font-mono: monospace;
+
+    --mrdn-accent-fill: var(--mrdn-accent);
+    --mrdn-accent-button: oklch(from var(--mrdn-accent) min(l, 0.54) c h);
+    --mrdn-accent-button-hover: oklch(from var(--mrdn-accent-button) calc(l - 0.04) c h);
+    --mrdn-accent-button-active: oklch(from var(--mrdn-accent-button) calc(l - 0.08) c h);
+    --mrdn-accent-on: #ffffff;
+    --mrdn-accent-ink: light-dark(
+      oklch(from var(--mrdn-accent) min(l, 0.45) c h),
+      oklch(from var(--mrdn-accent) 0.85 min(c, 0.105) h)
+    );
+    --mrdn-accent-ink-hover: light-dark(
+      oklch(from var(--mrdn-accent) min(l, 0.39) c h),
+      oklch(from var(--mrdn-accent) 0.90 min(c, 0.095) h)
+    );
+    --mrdn-accent-ink-active: light-dark(
+      oklch(from var(--mrdn-accent) min(l, 0.34) c h),
+      oklch(from var(--mrdn-accent) 0.94 min(c, 0.08) h)
+    );
+    --mrdn-accent-soft: light-dark(
+      color-mix(in srgb, var(--mrdn-accent) 14%, transparent),
+      color-mix(in srgb, var(--mrdn-accent) 24%, transparent)
+    );
+    --mrdn-selection: color-mix(in srgb, var(--mrdn-accent-ink) 30%, transparent);
+
+    /* Oklab neutral steps carrying the active accent hue. */
+    --mrdn-fg: light-dark(
+      oklch(from var(--mrdn-accent) 0.199 0.0146 h),
+      oklch(from var(--mrdn-accent) 0.966 0.0064 h)
+    );
+    --mrdn-fg-dim: color-mix(in srgb, var(--mrdn-fg) 62%, transparent);
+    --mrdn-fg-disabled: color-mix(in srgb, var(--mrdn-fg) 50%, transparent);
+
+    --mrdn-base-ground: light-dark(
+      oklch(from var(--mrdn-accent) 0.976 0.0042 h),
+      oklch(from var(--mrdn-accent) 0.204 0.0076 h)
+    );
+    --mrdn-base-sidebar: light-dark(
+      oklch(from var(--mrdn-accent) 0.95 0.0075 h),
+      oklch(from var(--mrdn-accent) 0.233 0.0088 h)
+    );
+    --mrdn-base-list: light-dark(
+      oklch(from var(--mrdn-accent) 0.963 0.0058 h),
+      oklch(from var(--mrdn-accent) 0.233 0.0088 h)
+    );
+    --mrdn-base-raised: light-dark(
+      #ffffff,
+      oklch(from var(--mrdn-accent) 0.27 0.0099 h)
+    );
+    --mrdn-base-overlay: light-dark(
+      #ffffff,
+      oklch(from var(--mrdn-accent) 0.306 0.011 h)
+    );
+    --mrdn-base-thumb: light-dark(
+      #ffffff,
+      oklch(from var(--mrdn-accent) 0.352 0.012 h)
+    );
+
+    --mrdn-ground: color-mix(in srgb, var(--mrdn-accent) var(--mrdn-surface-tint), var(--mrdn-base-ground));
+    --mrdn-sidebar: color-mix(in srgb, var(--mrdn-accent) var(--mrdn-surface-tint), var(--mrdn-base-sidebar));
+    --mrdn-floating: var(--mrdn-sidebar);
+    --mrdn-list: color-mix(in srgb, var(--mrdn-accent) var(--mrdn-surface-tint), var(--mrdn-base-list));
+    --mrdn-raised: color-mix(in srgb, var(--mrdn-accent) var(--mrdn-surface-tint), var(--mrdn-base-raised));
+    --mrdn-overlay: color-mix(in srgb, var(--mrdn-accent) var(--mrdn-surface-tint), var(--mrdn-base-overlay));
+    --mrdn-thumb: color-mix(in srgb, var(--mrdn-accent) var(--mrdn-surface-tint), var(--mrdn-base-thumb));
+
+    --mrdn-rim: color-mix(in srgb, var(--mrdn-fg) 10%, transparent);
+    --mrdn-rim-strong: color-mix(in srgb, var(--mrdn-fg) 18%, transparent);
+    --mrdn-scrim: light-dark(rgb(0 0 0 / 0.28), rgb(0 0 0 / 0.45));
+
+    --mrdn-control-rest: light-dark(
+      color-mix(in srgb, var(--mrdn-fg) 6%, transparent),
+      color-mix(in srgb, var(--mrdn-fg) 9%, transparent)
+    );
+    --mrdn-control-hover: light-dark(
+      color-mix(in srgb, var(--mrdn-fg) 12%, transparent),
+      color-mix(in srgb, var(--mrdn-fg) 15%, transparent)
+    );
+    --mrdn-control-active: light-dark(
+      color-mix(in srgb, var(--mrdn-fg) 18%, transparent),
+      color-mix(in srgb, var(--mrdn-fg) 21%, transparent)
+    );
+    --mrdn-row-hover: color-mix(in srgb, var(--mrdn-fg) 6%, transparent);
+    --mrdn-row-selected: color-mix(in srgb, var(--mrdn-fg) 10%, transparent);
+
+    --mrdn-winbtn-fill: color-mix(in srgb, var(--mrdn-fg) 20%, transparent);
+    --mrdn-winbtn-rim: color-mix(in srgb, var(--mrdn-fg) 15%, transparent);
+    --mrdn-winbtn-fg: color-mix(in srgb, var(--mrdn-fg) 55%, transparent);
+    --mrdn-winbtn-fg-unfocused: color-mix(in srgb, var(--mrdn-fg) 30%, transparent);
+
+    --mrdn-destructive: light-dark(#d6362f, #d73431);
+    --mrdn-destructive-hover: oklch(from var(--mrdn-destructive) calc(l - 0.04) c h);
+    --mrdn-destructive-active: oklch(from var(--mrdn-destructive) calc(l - 0.08) c h);
+    --mrdn-destructive-ink: light-dark(#ba0f13, #fa998e);
+    --mrdn-destructive-on: #ffffff;
+    --mrdn-success: light-dark(#2ec27e, #26a269);
+    --mrdn-success-ink: light-dark(#0b7649, #60d195);
+    --mrdn-warning: light-dark(#e5a50a, #cd9309);
+    --mrdn-warning-ink: light-dark(#905400, #e7ac37);
+    --mrdn-knob: light-dark(#ffffff, #d2d2d3);
+
+    /* Radii follow the 5-step corner scale while keeping squircle caps under continuous corners. */
+    --mrdn-radius-xs: min(6px, calc(3px * var(--mrdn-corner-scale)));
+    --mrdn-radius-sm: min(var(--mrdn-radius-control-cap), calc(7px * var(--mrdn-corner-scale)));
+    --mrdn-radius-md: min(var(--mrdn-radius-control-cap), calc(9px * var(--mrdn-corner-scale)));
+    --mrdn-radius-lg: min(20px, calc(12px * var(--mrdn-corner-scale)));
+    --mrdn-radius-xl: min(16px, calc(14.5px * var(--mrdn-corner-scale)));
+    --mrdn-radius-menu-item: max(0px, calc(var(--mrdn-radius-xl) - 5px / 1.4));
+    --mrdn-radius-sidebar-row: min(var(--mrdn-radius-control-cap), calc(8px * var(--mrdn-corner-scale)));
+    --mrdn-radius-switch: min(var(--mrdn-radius-control-cap), calc(6.5px * var(--mrdn-corner-scale)));
+
+    /* Surface shadows are off by default in Meridian 0.2.0; enabled via meridian-config.css or prefs.css. */
+    --mrdn-shadow-bar: none;
+    --mrdn-shadow-card: none;
+    --mrdn-shadow-dialog: none;
+    --mrdn-shadow-list: none;
+
+    --mrdn-ease-spring: linear(0, 0.273 10%, 0.594 20%, 0.805 32%, 0.922 46%, 0.974 62%, 0.993 78%, 1);
+    --mrdn-spring-quick: 212ms var(--mrdn-ease-spring);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    :root,
+    :root.nova-tokens,
+    :host(.anonymous-content-host) {
+      --mrdn-spring-quick: 0ms linear;
+    }
+  }
+}

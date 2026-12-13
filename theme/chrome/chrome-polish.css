@@ -1,0 +1,142 @@
+/* Non-structural chrome polish matching Meridian HIG without changing Firefox's layout. */
+
+:root {
+  font-family: var(--mrdn-font-ui) !important;
+}
+
+::selection {
+  background-color: var(--mrdn-selection) !important;
+  color: inherit !important;
+}
+
+/* Keep open urlbar popover corners concentric with the input and square at corner scale 0. */
+.urlbar,
+#searchbar {
+  --urlbar-background-border-top-radius-open: calc(
+    min(var(--mrdn-radius-md), var(--urlbar-height) / 2) +
+      var(--urlbar-background-overhang-open) * min(var(--mrdn-corner-scale), 1)
+  ) !important;
+}
+
+.urlbar[popover-open] .urlbarView-background {
+  border-end-start-radius: var(--urlbar-background-border-top-radius-open) !important;
+  border-end-end-radius: var(--urlbar-background-border-top-radius-open) !important;
+}
+
+/* Context menu geometry (Meridian HIG: 14.5 px scaled corners, 5 px room, 32 px rows). */
+menupopup {
+  --panel-padding: 5px !important;
+  --panel-padding-block: 5px !important;
+  --menuitem-border-radius: var(--mrdn-radius-menu-item) !important;
+  --menuitem-padding-block: 6px !important;
+  --menuitem-padding-inline: 10px !important;
+}
+
+@media (-moz-gtk-csd-transparency-available) {
+  /* Override popup.css's fixed 6 px menupopup radius only where composited alpha is available. */
+  menupopup {
+    --panel-border-radius: var(--mrdn-radius-xl) !important;
+  }
+}
+
+menupopup :is(menu, menuitem) {
+  min-height: 32px !important;
+  border-radius: var(--mrdn-radius-menu-item) !important;
+}
+
+#context-navigation {
+  padding: 0 !important;
+  gap: 3px !important;
+}
+
+#context-navigation > .menuitem-iconic {
+  min-height: 32px !important;
+  border-radius: var(--mrdn-radius-menu-item) !important;
+}
+
+@media not ((forced-colors) or (prefers-contrast)) {
+  /* Private windows use Meridian's Violet accent preset. */
+  :root[privatebrowsingmode="temporary"]:is([theme-in-app], :not([lwtheme])) {
+    --mrdn-accent: #7856d8;
+  }
+
+  /* Selected vertical tab: Meridian sidebar convention (neutral highlight + accent label). */
+  :root:is([theme-in-app], :not([lwtheme])) #tabbrowser-tabs[orient="vertical"] .tabbrowser-tab[selected] > .tab-stack > .tab-background {
+    background: var(--mrdn-row-selected) !important;
+    outline-color: transparent !important;
+    box-shadow: none !important;
+  }
+
+  :root:is([theme-in-app], :not([lwtheme])) #tabbrowser-tabs[orient="vertical"] .tabbrowser-tab[selected] .tab-label {
+    color: var(--mrdn-accent-ink) !important;
+    font-weight: 600 !important;
+  }
+
+  /* Keep open urlbar border clean when surface shadows are disabled. */
+  :root:is([theme-in-app], :not([lwtheme])) .urlbar[popover-open] > .urlbar-background,
+  :root:is([theme-in-app], :not([lwtheme])) .urlbar[popover-open] .urlbarView-background {
+    border-color: var(--mrdn-rim-strong) !important;
+    box-shadow: var(--mrdn-shadow-card) !important;
+  }
+
+  /* Non-native menus, context menus, arrow panels, and tooltips share Meridian's flat floating surface. */
+  menupopup,
+  panel {
+    font-family: var(--mrdn-font-ui) !important;
+    --panel-background-color: var(--mrdn-floating) !important;
+    --panel-text-color: var(--mrdn-fg) !important;
+    --panel-border-color: var(--mrdn-rim) !important;
+    --panel-box-shadow: var(--mrdn-shadow-bar) !important;
+    --panel-separator-color: var(--mrdn-rim) !important;
+  }
+
+  menupopup :is(menu, menuitem) {
+    color: var(--mrdn-fg) !important;
+  }
+
+  menupopup :is(menu, menuitem)[disabled] {
+    color: var(--mrdn-fg-disabled) !important;
+    background-color: transparent !important;
+  }
+
+  menupopup :is(menu, menuitem)[_moz-menuactive]:not([disabled]) {
+    background-color: var(--mrdn-row-hover) !important;
+    color: var(--mrdn-fg) !important;
+  }
+
+  menupopup menuseparator {
+    appearance: none !important;
+    border: none !important;
+    border-top: 1px solid var(--mrdn-rim) !important;
+    padding: 0 !important;
+    margin: 4px 0 !important;
+  }
+
+  menupopup::part(content),
+  panel[type="arrow"]::part(content) {
+    background-color: var(--mrdn-floating) !important;
+    color: var(--mrdn-fg) !important;
+    border: 1px solid var(--mrdn-rim) !important;
+    box-shadow: var(--mrdn-shadow-bar) !important;
+  }
+
+  tooltip {
+    appearance: none !important;
+    background-color: var(--mrdn-floating) !important;
+    color: var(--mrdn-fg) !important;
+    border: 1px solid var(--mrdn-rim) !important;
+    border-radius: var(--mrdn-radius-sm) !important;
+    box-shadow: var(--mrdn-shadow-bar) !important;
+    padding: 4px 10px !important;
+    font-family: var(--mrdn-font-ui) !important;
+  }
+
+  #statuspanel-label {
+    background-color: var(--mrdn-floating) !important;
+    color: var(--mrdn-fg-dim) !important;
+    border: 1px solid var(--mrdn-rim) !important;
+    border-radius: var(--mrdn-radius-sm) !important;
+    box-shadow: var(--mrdn-shadow-bar) !important;
+    font-family: var(--mrdn-font-ui) !important;
+  }
+}
