@@ -46,7 +46,8 @@ menupopup {
 
 @media (-moz-gtk-csd-transparency-available) {
   /* Override popup.css's fixed 6 px menupopup radius only where composited alpha is available. */
-  menupopup {
+  menupopup,
+  #ctrlTab-panel {
     --panel-border-radius: var(--mrdn-radius-xl) !important;
   }
 }
@@ -64,6 +65,39 @@ menupopup :is(menu, menuitem) {
 #context-navigation > .menuitem-iconic {
   min-height: 32px !important;
   border-radius: var(--mrdn-radius-menu-item) !important;
+}
+
+/* Findbar (Ctrl+F), bookmark panel (Ctrl+D), sidebar search, downloads, panels, and Ctrl+Tab radii. */
+.findbar-textbox,
+.findbar-find-previous,
+.findbar-find-next,
+.close-icon.findbar-closebutton,
+.downloadButton,
+#smartwindow-ask-button-inner,
+#editBMPanel_folderTree,
+#editBMPanel_tagsSelector {
+  border-radius: var(--mrdn-radius-sm) !important;
+}
+
+#PanelUI-fxa-menu-manage-account-button {
+  border-radius: var(--mrdn-radius-menu-item) !important;
+}
+
+.reusable-relay-masks > button {
+  border-radius: var(--mrdn-radius-md) !important;
+}
+
+#editBookmarkPanel {
+  font-family: var(--mrdn-font-ui) !important;
+}
+
+search-textbox {
+  border-radius: var(--mrdn-radius-md) !important;
+}
+
+.ctrlTab-preview-inner,
+#ctrlTab-showAll {
+  border-radius: var(--mrdn-radius-md) !important;
 }
 
 @media not ((forced-colors) or (prefers-contrast)) {
@@ -150,5 +184,40 @@ menupopup :is(menu, menuitem) {
     border-radius: var(--mrdn-radius-sm) !important;
     box-shadow: var(--mrdn-shadow-bar) !important;
     font-family: var(--mrdn-font-ui) !important;
+  }
+
+  findbar {
+    color: var(--mrdn-fg) !important;
+  }
+
+  .findbar-textbox[status="notfound"] {
+    background-color: color-mix(in srgb, var(--mrdn-destructive) 22%, transparent) !important;
+  }
+
+  search-textbox {
+    background-color: var(--mrdn-raised) !important;
+    color: var(--mrdn-fg) !important;
+    border: 1px solid var(--mrdn-rim-strong) !important;
+  }
+
+  #ctrlTab-panel {
+    --panel-background-color: var(--mrdn-floating) !important;
+    --panel-text-color: var(--mrdn-fg) !important;
+    --panel-border-color: var(--mrdn-rim) !important;
+  }
+
+  .ctrlTab-preview,
+  #ctrlTab-showAll {
+    text-shadow: none !important;
+  }
+
+  #ctrlTab-showAll {
+    background-color: var(--mrdn-control-rest) !important;
+  }
+
+  .ctrlTab-preview:focus > .ctrlTab-preview-inner,
+  #ctrlTab-showAll:focus {
+    background-color: var(--mrdn-row-selected) !important;
+    border-color: var(--mrdn-accent-fill) !important;
   }
 }
